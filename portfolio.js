@@ -27,13 +27,13 @@ const views={
  const x=db.experiences[i]
  return more((x||d).org,'<p class="lead">'+(x||d).role+'</p><small>'+(x||d).period+' · '+(x||d).location+'</small>'+(x?list(x.points):'')+technical(d)+'<p>'+(x||d).tags.join(' · ')+'</p>'+(d.schematics||[]).map(m=>row(m.src,m.title)).join('')+(d.links||[]).map(m=>row(m.href,m.label)).join(''))
  }).join(''),
- gallery:()=>title('BEHIND THE SCENES','From the lab')+db.gallery.map(g=>photo(g.src,g.caption)).join(''),
+ gallery:()=>title('BEHIND THE SCENES','From the lab')+reel.map(g=>photo(g.src,g.caption)).join(''),
  skills:()=>title('TOOLKIT','Skills')+db.skillGroups.map(g=>'<h3>'+g.name+'</h3><p class="lead">'+g.items.join(' · ')+'</p>').join(''),
  certifications:()=>title('CREDENTIALS','Certifications')+db.certifications.map(x=>'<h3>'+x.title+'</h3><small>'+x.issuer+' · '+x.date+'</small><p>'+x.description+'</p>'+row(x.image,'View document')+(x.url&&x.url!==x.image?row(x.url,'Verify credential'):'')).join(''),
  contact:()=>title(c.location,'Get in touch')+row('mailto:'+c.email,c.email)+row(c.linkedin,'LinkedIn')+row(c.github,'GitHub')
 }
 function route(){
- pauseGame();ScrollTrigger.getAll().forEach(t=>t.kill())
+ document.querySelectorAll("header a").forEach(a=>a.classList.toggle("here",a.hash===(location.hash||"#arcade")));pauseGame();ScrollTrigger.getAll().forEach(t=>t.kill())
  const id=location.hash.slice(1),i=stations.findIndex(s=>s.id===id)
  const inside=i>=0||Object.hasOwn(views,id)
  home.hidden=inside;page.hidden=!inside

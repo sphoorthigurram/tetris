@@ -1,32 +1,37 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sphoorthi • Midnight Arcade</title><link rel="stylesheet" href="style.css"></head>
 <body>
+<header><a href="#arcade">★ Arcade</a><a href="#gallery">Gallery</a><a href="#index">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#about">About</a><a href="#contact">Contact ↗</a></header>
 <main id="home">
 <section class="intro">
 <div class="gold">★ PLAYER 01</div>
 <h1><img src="logo.svg" alt="Sphoorthi"></h1>
 <p>Computer Engineering<br>Texas A&amp;M University</p>
+<div class="reel">
+<a id="photo" href="#gallery"><img id="shot" alt=""></a>
+<div class="strip"><button id="back" aria-label="Previous photo">←</button><a href="#gallery" id="count">Gallery</a><button id="forward" aria-label="Next photo">→</button></div>
+<a id="caption" aria-live="polite"></a></div>
 <nav><h2>Project select</h2>
 <a href="#auv">Swim Shady</a><a href="#eden">Project Eden</a><a href="#ev-charger">EV Charger</a><a href="#solar-furnace">Solar Furnace</a>
 </nav>
 <a class="enter" href="#auv">[ Enter ] View project</a>
 </section>
 <div class="cabinet">
-<div id="grid" role="img" aria-label="Color match puzzle. Connect four or more blocks of one color horizontally or vertically."></div>
+<div id="grid" role="img" aria-label="Fill a horizontal row with any colors to reveal a project."></div>
 <div id="message" hidden></div>
 </div>
 <section class="status">
 <div class="peek"><h2>Up next</h2><div id="next"></div></div>
-<div><h2>Score</h2><output>0000</output></div>
+<div><h2>Lines</h2><output>0000</output></div>
 <div class="instructions"><h2>Controls</h2>
 <p>← →　 Move<br>↑　　 Rotate<br>Space Drop<br>P　　 Pause</p>
 </div>
 <div class="actions"><button id="start">▶ Start</button><button id="reset" aria-label="Restart puzzle">↻</button></div>
 <div class="touch"><button data-k="ArrowLeft" aria-label="Left">←</button><button data-k="ArrowUp" aria-label="Rotate">↷</button><button data-k="ArrowRight" aria-label="Right">→</button><button data-k=" " aria-label="Drop">↓</button></div>
-<p class="hint">Link 4 of one color<br>to clear a group.</p>
+<a class="hint">Fill a row in any colors to reveal a project.</a>
 </section>
-<footer><a href="#index">Index</a> / <a href="#about">About</a> / <a href="#contact">Contact</a></footer>
+
 </main>
-<section id="page" hidden><header><a href="#arcade">← Arcade</a><a href="#index">Index</a><a href="#contact">Contact ↗</a></header><article tabindex="-1"></article></section>
+<section id="page" hidden><article tabindex="-1"></article></section>
 <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="content.js"></script><script src="portfolio.js"></script><script src="game.js"></script>
 </body></html>

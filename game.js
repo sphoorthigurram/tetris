@@ -30,44 +30,51 @@ function draw(){
 }
 function reset(){
  clearInterval(timer)
+ $('.hint').textContent='Fill a row in any colors to reveal a project.'
+ $('.hint').removeAttribute('href')
+ showFrame(0)
  board=Array.from({length:H},()=>Array(W).fill(0))
- const seed=['400000000','440000002','110000022','120000055','335001514','245311244','152322153','552431135']
+ const seed=['400000000','440000002','110000002','120000005','335000514','245311204','152322103','552431105']
  seed.forEach((r,i)=>board[H-seed.length+i]=[...r].map(Number))
- piece=[[0,0,3],[1,0,3],[1,1,1]]
- next=[[0,0,4],[0,1,4],[1,1,2]]
- x=3;y=3;score=0;state='idle';draw()
+ piece=[[0,0,3],[1,0,3],[2,0,1]]
+ next=[[0,0,4],[1,0,4],[2,0,2]]
+ x=3;y=3;score=0;discoveries=0;state='idle';draw()
 }
-function settle(){
- for(let col=0;col<W;col++){
- let end=H-1
- for(let r=H-1;r>=0;r--)if(board[r][col])board[end--][col]=board[r][col]
- while(end>=0)board[end--][col]=0
- }
+const reel=[2,0,4,3,1,6,5].map(i=>({...db.gallery[i],project:[2,4].includes(i)?0:2}))
+reel.push({src:'media/eden-simulator.png',caption:'Inside the EDEN simulator',project:1},{src:'media/shine-tracker.png',caption:'The SHINE Lab solar tracker',project:3})
+let frame=0,discoveries=0
+function showFrame(i,discovery=false){
+ frame=(i+reel.length)%reel.length
+ const item=reel[frame], project=stations[item.project]
+ $('#shot').src=item.src
+ $('#shot').alt=item.caption
+ $('#count').textContent='Gallery '+(frame+1)+' / '+reel.length
+ $('#photo').href=$('#caption').href='#'+project.id
+ $('#caption').textContent=(discovery?'★ ':'')+item.caption+' ↗'
+ if(discovery)select(item.project)
+ if(!motion.matches)gsap.fromTo('#shot',{opacity:.4,scale:1.04},{opacity:1,scale:1,duration:.32})
 }
-function clearGroups(){
- const seen=new Set(),removed=[]
- for(let i=0;i<W*H;i++){
- const color=board[Math.floor(i/W)][i%W]
- if(!color||seen.has(i))continue
- const cluster=[i];seen.add(i)
- for(const j of cluster){
- const a=j%W,b=Math.floor(j/W)
- for(const [u,v] of [[a-1,b],[a+1,b],[a,b-1],[a,b+1]]){
- const k=v*W+u
- if(board[v]?.[u]===color&&!seen.has(k)){cluster.push(k);seen.add(k)}
- }
- }
- if(cluster.length>=4)removed.push(...cluster)
- }
- removed.forEach(i=>board[Math.floor(i/W)][i%W]=0)
- return removed.length
+$('#back').onclick=()=>showFrame(frame-1)
+$('#forward').onclick=()=>showFrame(frame+1)
+showFrame(0)
+function clearRows(){
+ const rows=board.filter(row=>row.includes(0))
+ const cleared=H-rows.length
+ while(rows.length<H)rows.unshift(Array(W).fill(0))
+ board=rows
+ return cleared
 }
 function lock(){
  for(const [u,v,c] of piece)board[y+v][x+u]=c
- let cascade=1,count
- settle()
- while((count=clearGroups())){score+=10*count*cascade++;settle()}
- if(cascade>1&&!motion.matches)gsap.fromTo('output',{opacity:.2},{opacity:1,duration:.4})
+ const lines=clearRows()
+ if(lines){
+  const pick=[2,7,1,8,0,7,5,8][discoveries++%8]
+  score+=lines
+  showFrame(pick,true)
+  $('.hint').textContent='★ '+['Swim Shady','Project EDEN','EV Charger','Solar Furnace'][current]+' — view photo ↗'
+  $('.hint').href='#'+stations[current].id
+  if(!motion.matches)gsap.fromTo('output',{opacity:.2},{opacity:1,duration:.4})
+ }
  piece=next;next=randomPiece();x=3;y=0
  if(!fits(x,y)){state='over';clearInterval(timer)}
  draw()
